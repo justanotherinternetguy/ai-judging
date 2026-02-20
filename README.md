@@ -7,7 +7,7 @@ MVP web app that evaluates science and engineering fair projects using an LLM an
 1. Install dependencies: `npm install`
 2. Copy `.env.example` to `.env` and set:
    - `DATABASE_URL` – SQLite path (default `file:./dev.db`; Prisma reads this from `prisma.config.ts`)
-   - `OPENAI_API_KEY` – required for LLM judging
+   - `OPENROUTER_API_KEY` – required for LLM judging
 3. Run migrations: `npx prisma migrate dev`
 4. Start the app: `npm run dev`
 
