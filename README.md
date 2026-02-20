@@ -1,36 +1,30 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Science Fair AI Judge
 
-## Getting Started
+MVP web app that evaluates science and engineering fair projects using an LLM and a structured rubric.
 
-First, run the development server:
+## Setup
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+1. Install dependencies: `npm install`
+2. Copy `.env.example` to `.env` and set:
+   - `DATABASE_URL` – SQLite path (default `file:./dev.db`; Prisma reads this from `prisma.config.ts`)
+   - `OPENAI_API_KEY` – required for LLM judging
+3. Run migrations: `npx prisma migrate dev`
+4. Start the app: `npm run dev`
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Usage
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- **Home (`/`)**: Submit a project (abstract, PDF, and project type: Science or Engineering). Submission runs evaluation synchronously and redirects to the result page.
+- **Result (`/submissions/[id]`)**: View total score, overall feedback, and rubric breakdown with per-criterion scores and comments.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## API
 
-## Learn More
+- `POST /api/submissions` – multipart form: `abstract`, `projectType` (SCIENCE | ENGINEERING), `paper` (PDF file). Returns submission and evaluation.
+- `GET /api/submissions/[id]` – returns submission and latest evaluation.
 
-To learn more about Next.js, take a look at the following resources:
+## Stack
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Next.js 16 (App Router), TypeScript, Tailwind
+- Prisma 7 + SQLite (`@prisma/adapter-better-sqlite3`)
+- OpenAI API for rubric-based evaluation
+- PDF text extraction via `unpdf`
+- PDFs stored under `uploads/` (configurable with `UPLOAD_DIR`)
