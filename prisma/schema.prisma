@@ -1,0 +1,41 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+enum ProjectType {
+  SCIENCE
+  ENGINEERING
+}
+
+model Submission {
+  id            String       @id @default(cuid())
+  createdAt     DateTime     @default(now())
+  projectType   ProjectType
+  title         String?
+  abstract      String
+  paperPdfPath  String
+  extractedText String
+
+  evaluations   Evaluation[]
+}
+
+model Evaluation {
+  id           String      @id @default(cuid())
+  createdAt    DateTime    @default(now())
+  rubricType   ProjectType
+  totalScore   Int
+  overallComment String
+  llmModel     String
+  rawResponse  String?
+  scores       Json
+  comments     Json
+
+  submissionId String
+  submission   Submission  @relation(fields: [submissionId], references: [id], onDelete: Cascade)
+}
+
